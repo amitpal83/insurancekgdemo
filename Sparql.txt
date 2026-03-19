@@ -1,0 +1,44 @@
+
+## Customer Claim Hospital
+SELECT ?customer ?claim ?hospital
+WHERE {
+ ?customer ex:filesClaim ?claim .
+ ?claim ex:relatedToHospital ?hospital .
+}
+
+## False Claim
+PREFIX ex: <http://insurance.com/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?Claim
+WHERE {
+ ?Claim rdf:type ex:FalseClaim
+}
+
+
+## False Claim Customer
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ex: <http://insurance.com/>
+SELECT ?customer
+WHERE {
+ ?customer ex:filesClaim ?claim .
+ ?claim rdf:type ex:FalseClaim .
+}
+
+
+# Fraud Customer
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ex: <http://insurance.com/>
+SELECT ?Customer
+WHERE {
+ ?Customer rdf:type ex:FraudCustomer
+ 
+}
+
+
+#Suspicious Hospital
+PREFIX ex: <http://insurance.com/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?hospital
+WHERE {
+ ?hospital rdf:type ex:SuspiciousHospital
+}

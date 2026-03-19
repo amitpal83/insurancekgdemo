@@ -1,0 +1,52 @@
+@prefix ex: <http://insurance.com/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+################################
+# Classes
+################################
+
+ex:Customer rdf:type owl:Class .
+ex:Policy rdf:type owl:Class .
+ex:Claim rdf:type owl:Class .
+ex:Hospital rdf:type owl:Class .
+
+ex:FalseClaim rdf:type owl:Class .
+ex:FraudCustomer rdf:type owl:Class .
+ex:SuspiciousCustomer rdf:type owl:Class .
+ex:SuspiciousHospital rdf:type owl:Class .
+
+################################
+# Subclass hierarchy
+################################
+
+ex:SuspiciousHospital rdfs:subClassOf ex:Hospital .
+ex:SuspiciousCustomer rdfs:subClassOf ex:Customer . 
+ex:FraudCustomer rdfs:subClassOf ex:SuspiciousCustomer .
+ex:FalseClaim rdfs:subClassOf ex:Claim .
+
+
+################################
+# Relationships
+################################
+
+ex:holdsPolicy rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Customer ;
+    rdfs:range ex:Policy .
+
+ex:hasClaim rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Policy ;
+    rdfs:range ex:Claim .
+
+ex:filesClaim rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Customer ;
+    rdfs:range ex:Claim .
+
+ex:relatedToHospital rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Claim ;
+    rdfs:range ex:Hospital .
+
+ex:familyMember rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Customer ;
+    rdfs:range ex:Customer .

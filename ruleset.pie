@@ -1,0 +1,53 @@
+Prefices
+{
+    rdf  : http://www.w3.org/1999/02/22-rdf-syntax-ns#
+    rdfs : http://www.w3.org/2000/01/rdf-schema#
+    owl  : http://www.w3.org/2002/07/owl#
+    ex   : http://insurance.com/
+}
+
+Axioms
+{
+}
+
+Rules
+{
+
+Id: FalseClaim_to_FraudCustomer
+    c <ex:filesClaim> claim
+    claim <rdf:type> <ex:FalseClaim>
+    ------------------------------------
+    c <rdf:type> <ex:FraudCustomer>
+
+
+Id: FraudCustomer_to_SuspiciousHospital
+    c <rdf:type> <ex:FraudCustomer>
+    c <ex:filesClaim> claim
+    claim <ex:relatedToHospital> hospital
+    ------------------------------------
+    hospital <rdf:type> <ex:SuspiciousHospital>
+
+
+Id: SuspiciousHospital_to_SuspiciousCustomer
+    hospital <rdf:type> <ex:SuspiciousHospital>
+    claim <ex:relatedToHospital> hospital
+    c <ex:filesClaim> claim
+    ------------------------------------
+    c <rdf:type> <ex:SuspiciousCustomer>
+
+
+Id: FamilyPropagation
+    c1 <rdf:type> <ex:SuspiciousCustomer>
+    c1 <ex:familyMember> c2
+    ------------------------------------
+    c2 <rdf:type> <ex:SuspiciousCustomer>
+
+
+Id: SuspiciousCustomer_to_SuspiciousHospital
+    c <rdf:type> <ex:SuspiciousCustomer>
+    c <ex:filesClaim> claim
+    claim <ex:relatedToHospital> hospital
+    ------------------------------------
+    hospital <rdf:type> <ex:SuspiciousHospital>
+
+}

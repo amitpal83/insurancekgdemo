@@ -1,0 +1,71 @@
+@prefix ex: <http://insurance.com/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+################################
+# Customers
+################################
+
+ex:John rdf:type ex:Customer .
+ex:Mark rdf:type ex:Customer .
+ex:Alice rdf:type ex:Customer .
+
+################################
+# Hospitals
+################################
+
+ex:CityHospital rdf:type ex:Hospital .
+ex:MetroHospital rdf:type ex:Hospital .
+
+################################
+# Policies
+################################
+
+ex:Policy101 rdf:type ex:Policy .
+ex:Policy102 rdf:type ex:Policy .
+ex:Policy103 rdf:type ex:Policy .
+
+################################
+# Claims
+################################
+
+ex:Claim301 rdf:type ex:Claim .
+ex:Claim302 rdf:type ex:FalseClaim .
+ex:Claim303 rdf:type ex:Claim .
+
+################################
+# Customer → Policy
+################################
+
+ex:John ex:holdsPolicy ex:Policy101 .
+ex:Mark ex:holdsPolicy ex:Policy102 .
+ex:Alice ex:holdsPolicy ex:Policy103 .
+
+################################
+# Policy → Claim
+################################
+
+ex:Policy101 ex:hasClaim ex:Claim301 .
+ex:Policy102 ex:hasClaim ex:Claim302 .
+ex:Policy103 ex:hasClaim ex:Claim303 .
+
+################################
+# Customer → Claim
+################################
+
+ex:John ex:filesClaim ex:Claim301 .
+ex:Mark ex:filesClaim ex:Claim302 .
+ex:Alice ex:filesClaim ex:Claim303 .
+
+################################
+# Claim → Hospital
+################################
+
+ex:Claim301 ex:relatedToHospital ex:CityHospital .
+ex:Claim302 ex:relatedToHospital ex:MetroHospital .
+ex:Claim303 ex:relatedToHospital ex:MetroHospital .
+
+################################
+# Family Relationship
+################################
+
+ex:Alice ex:familyMember ex:John .
