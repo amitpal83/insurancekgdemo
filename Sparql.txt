@@ -42,3 +42,31 @@ SELECT ?hospital
 WHERE {
  ?hospital rdf:type ex:SuspiciousHospital
 }
+
+
+PREFIX ex: <http://insurance.com/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+INSERT DATA {
+    ex:Claim302 rdf:type ex:FalseClaim .
+}
+
+
+
+PREFIX ex: <http://insurance.com/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+INSERT DATA {
+    # Define FraudCustomer as any Customer who files at least one FalseClaim
+    ex:FraudCustomer owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            ex:Customer
+            [ rdf:type owl:Restriction ;
+              owl:onProperty ex:filesClaim ;
+              owl:someValuesFrom ex:FalseClaim
+            ]
+        )
+    ] .
+}
